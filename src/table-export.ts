@@ -167,6 +167,7 @@ export async function toXlsx(grid: ExportGrid): Promise<ArrayBuffer> {
       cell.alignment = {
         horizontal: format.align ?? defaultAlign(c),
         vertical: format.valign ?? "middle",
+        ...(format.wrap ? { wrapText: true } : {}),
       };
       const fill = argb(format.background) ?? (head ? HEAD_FILL : undefined);
       if (fill) cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: fill } };

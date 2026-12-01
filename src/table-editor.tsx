@@ -1226,6 +1226,7 @@ export const TableEditor = ({
       onToggle={toggleKey}
       onAlign={(align: TextAlign) => applyFormat({ align })}
       onVerticalAlign={(valign: VerticalAlign) => applyFormat({ valign })}
+      onWrap={() => applyFormat({ wrap: !anchorFormat.wrap })}
       onColor={(color) => applyTextColor(color)}
       onClearColor={() => applyTextColor(undefined)}
       onBackground={(background) => applyFormat({ background })}
@@ -1322,6 +1323,7 @@ export const TableEditor = ({
                   className={[
                     CELL,
                     isHeader ? `${CELL}--head` : "",
+                    colIndex === 0 ? `${CELL}--first` : "",
                     isSelected(rowIndex, colIndex) ? `${CELL}--selected` : "",
                     isCurrent(rowIndex, colIndex) ? `${CELL}--current` : "",
                     touches(fillPreview, rowIndex, colIndex, merge?.rowSpan ?? 1, merge?.colSpan ?? 1) ? `${CELL}--fill` : "",
@@ -1444,5 +1446,6 @@ function fullFormatPatch(source: CellFormat): CellFormat {
     color: source.color,
     background: source.background,
     fontSize: source.fontSize,
+    wrap: source.wrap,
   };
 }

@@ -294,6 +294,13 @@ describe("setFormat / cellFormat", () => {
     expect(cellFormat(cleared, 1, 1)).toEqual({});
   });
 
+  it("stores a line wrap only while it is switched on", () => {
+    const m = model([["", "A"], ["R", "1"]]);
+    const wrapped = setFormat(m, [[1, 1]], { wrap: true });
+    expect(cellFormat(wrapped, 1, 1)).toEqual({ wrap: true });
+    expect(setFormat(wrapped, [[1, 1]], { wrap: false }).formats["1,1"]).toBeUndefined();
+  });
+
   it("stores every vertical alignment, including 'middle'", () => {
     const m = model([["", "A"], ["R", "1"]]);
     for (const valign of ["top", "middle", "bottom"] as const) {

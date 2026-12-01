@@ -30,6 +30,7 @@ const props = (overrides: Partial<TableToolbarProps> = {}): TableToolbarProps =>
   onToggle: jest.fn(),
   onAlign: jest.fn(),
   onVerticalAlign: jest.fn(),
+  onWrap: jest.fn(),
   onColor: jest.fn(),
   onClearColor: jest.fn(),
   onBackground: jest.fn(),

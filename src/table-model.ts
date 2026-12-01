@@ -54,6 +54,12 @@ export interface CellFormat {
   color?: string;
   background?: string;
   fontSize?: number;
+  /**
+   * Zeilenumbruch wie in Excel: der Text bricht in der Zelle um, statt die
+   * Spalte zu verbreitern. Ohne ihn bleibt jede Zeile einer Zelle ungebrochen
+   * (nur die erste Spalte bricht von sich aus um).
+   */
+  wrap?: boolean;
 }
 
 export interface SortSpec {
@@ -466,6 +472,7 @@ const cleanFormat = (fmt: CellFormat): CellFormat | null => {
   if (fmt.color) next.color = fmt.color;
   if (fmt.background) next.background = fmt.background;
   if (typeof fmt.fontSize === "number") next.fontSize = fmt.fontSize;
+  if (fmt.wrap) next.wrap = true;
   return Object.keys(next).length > 0 ? next : null;
 };
 

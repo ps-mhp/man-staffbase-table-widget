@@ -20,6 +20,7 @@ import {
   AlignVerticalJustifyCenter,
   AlignVerticalJustifyEnd,
   AlignVerticalJustifyStart,
+  WrapText,
 } from "lucide-react";
 import { ToolButton } from "@man/config-ui/toolbar/tool-button";
 import { ToolSeparator, Toolbar } from "@man/config-ui/toolbar/toolbar";
@@ -28,15 +29,16 @@ import { TableToolbarProps } from "./props";
 
 export type AlignTabProps = Pick<
   TableToolbarProps,
-  "hasSelection" | "activeFormat" | "onAlign" | "onVerticalAlign"
+  "hasSelection" | "activeFormat" | "onAlign" | "onVerticalAlign" | "onWrap"
 >;
 
-/** Where the content sits inside its cell, horizontally and vertically. */
+/** Where the content sits inside its cell, horizontally and vertically, and whether it wraps. */
 export function AlignTab({
   hasSelection,
   activeFormat,
   onAlign,
   onVerticalAlign,
+  onWrap,
 }: AlignTabProps): ReactElement {
   const disabled = !hasSelection;
 
@@ -49,6 +51,10 @@ export function AlignTab({
       <ToolButton data-testid="toolbar-valign-top" label="Oben ausrichten" icon={AlignVerticalJustifyStart} disabled={disabled} pressed={activeFormat.valign === "top"} onClick={() => onVerticalAlign("top")} />
       <ToolButton data-testid="toolbar-valign-middle" label="Mittig ausrichten" icon={AlignVerticalJustifyCenter} disabled={disabled} pressed={activeFormat.valign === "middle"} onClick={() => onVerticalAlign("middle")} />
       <ToolButton data-testid="toolbar-valign-bottom" label="Unten ausrichten" icon={AlignVerticalJustifyEnd} disabled={disabled} pressed={activeFormat.valign === "bottom"} onClick={() => onVerticalAlign("bottom")} />
+      <ToolSeparator />
+      <ToolButton data-testid="toolbar-wrap" label="Zeilenumbruch" icon={WrapText} disabled={disabled} pressed={activeFormat.wrap === true} onClick={onWrap}>
+        Zeilenumbruch
+      </ToolButton>
     </Toolbar>
   );
 }

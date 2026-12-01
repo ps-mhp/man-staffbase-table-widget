@@ -90,7 +90,7 @@ function readFormat(raw: unknown): CellFormat {
   if (typeof raw !== "object" || raw === null) return {};
   const source = raw as Record<string, unknown>;
   const format: CellFormat = {};
-  for (const key of ["bold", "italic", "underline", "strikethrough"] as const) {
+  for (const key of ["bold", "italic", "underline", "strikethrough", "wrap"] as const) {
     if (source[key] === true) format[key] = true;
   }
   if (typeof source.align === "string" && ALIGN.has(source.align)) format.align = source.align as CellFormat["align"];

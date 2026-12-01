@@ -95,7 +95,7 @@ describe("toXlsx", () => {
     const m = model([["", "Q1", "Q2"], ["Umsatz", "1.234,5", "x"], ["Kosten", "50", "y"]], {
       merges: [{ row: 0, col: 1, rowSpan: 1, colSpan: 2 }],
       formats: {
-        "1,2": { bold: true, italic: true, underline: true, strikethrough: true, color: "#e40045", background: "#eaedf3", align: "right", valign: "top", fontSize: 18 },
+        "1,2": { bold: true, italic: true, underline: true, strikethrough: true, color: "#e40045", background: "#eaedf3", align: "right", valign: "top", fontSize: 18, wrap: true },
       },
     });
     const back = await importXlsx(await toXlsx(buildExportGrid({ model: m, rowOrder: [1, 2], selected: null })));

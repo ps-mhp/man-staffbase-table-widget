@@ -34,6 +34,8 @@ export interface TableToolbarProps {
   onToggle: (key: "bold" | "italic" | "underline" | "strikethrough") => void;
   onAlign: (align: TextAlign) => void;
   onVerticalAlign: (align: VerticalAlign) => void;
+  /** Schaltet den Zeilenumbruch der Auswahl um (wie „Zeilenumbruch“ in Excel). */
+  onWrap: () => void;
   onColor: (color: string) => void;
   onClearColor: () => void;
   onBackground: (color: string) => void;

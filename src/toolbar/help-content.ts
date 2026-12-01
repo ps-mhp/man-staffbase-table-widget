@@ -118,6 +118,10 @@ export const HELP_TOPICS: HelpTopic[] = [
         title: "Vertikale Ausrichtung",
         text: "Oben, mittig oder unten ausrichten — bestimmt, wo der Inhalt innerhalb der Zellenhöhe sitzt.",
       },
+      {
+        title: "Zeilenumbruch",
+        text: "Wie in Excel: der Text der markierten Zellen bricht in der Zelle um, statt die Spalte zu verbreitern; ein zweiter Klick schaltet es wieder aus. Ohne Zeilenumbruch bleibt jede Zeile ungebrochen, nur die erste Spalte bricht von sich aus um. Einen Umbruch an einer bestimmten Stelle setzt Alt+Enter beim Bearbeiten.",
+      },
     ],
   },
   {

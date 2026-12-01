@@ -37,6 +37,12 @@ export function formatToStyle(format: CellFormat): React.CSSProperties {
   if (format.color) style.color = format.color;
   if (format.background) style.background = format.background;
   if (typeof format.fontSize === "number") style.fontSize = `${format.fontSize}px`;
+  // Zeilenumbruch: bricht an Wortgrenzen, ein einzelnes überlanges Wort erst,
+  // wenn es allein nicht in die Spalte passt.
+  if (format.wrap) {
+    style.whiteSpace = "normal";
+    style.overflowWrap = "break-word";
+  }
   // Icons im Text folgen Fett und Kursiv; Linien und Farbe übernehmen sie ohnehin.
   return { ...style, ...iconFontStyle(format) } as React.CSSProperties;
 }

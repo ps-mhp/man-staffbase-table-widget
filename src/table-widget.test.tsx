@@ -171,6 +171,20 @@ describe("TableWidget", () => {
     expect(screen.getByText("1").closest("td")).toHaveStyle({ textAlign: "left" });
   });
 
+  it("lets a cell with line wrap break its text instead of widening the column", () => {
+    const tabledata = JSON.stringify({
+      data: [
+        ["", "A"],
+        ["R", "ein langer Text"],
+      ],
+      formats: { "1,1": { wrap: true } },
+    });
+
+    render(<TableWidget contentLanguage="de_DE" tabledata={tabledata} />);
+
+    expect(screen.getByText("ein langer Text").closest("td")).toHaveStyle({ whiteSpace: "normal" });
+  });
+
   it("applies vertical alignment to the cell box", () => {
     const tabledata = JSON.stringify({
       data: [

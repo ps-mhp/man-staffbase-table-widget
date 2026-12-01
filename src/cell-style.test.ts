@@ -24,6 +24,10 @@ describe("formatToStyle", () => {
     });
   });
 
+  it("lässt mit Zeilenumbruch den Text in der Zelle umbrechen", () => {
+    expect(formatToStyle({ wrap: true })).toEqual({ whiteSpace: "normal", overflowWrap: "break-word" });
+  });
+
   it("setzt ohne Format nichts", () => {
     expect(formatToStyle({})).toEqual({});
   });

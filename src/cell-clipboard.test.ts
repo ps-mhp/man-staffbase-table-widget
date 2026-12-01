@@ -96,6 +96,14 @@ describe("Einfügen lesen", () => {
     expect(readClipboard(html, "")).toEqual({ values: [["ok"]], formats: [[{ bold: true, fontSize: 14 }]] });
   });
 
+  it("übernimmt den Zeilenumbruch einer Zelle", () => {
+    const html = `<table ${CLIPBOARD_ATTRIBUTE}="${JSON.stringify({
+      values: [["a"]],
+      formats: [[{ wrap: true }]],
+    }).replace(/"/g, "&quot;")}"></table>`;
+    expect(readClipboard(html, "")).toEqual({ values: [["a"]], formats: [[{ wrap: true }]] });
+  });
+
   it("meldet nichts, wenn nichts Brauchbares dabei ist", () => {
     expect(readClipboard("", "")).toBeNull();
   });

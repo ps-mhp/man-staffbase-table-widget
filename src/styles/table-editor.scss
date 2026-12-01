@@ -228,7 +228,10 @@
     padding: 10px 12px;
     outline: none;
     font: inherit;
-    white-space: pre-wrap;
+    // Wie auf der Seite: eine Zelle bricht nur dort um, wo ein Umbruch steht
+    // (Alt+Enter) – oder überall, wenn sie „Zeilenumbruch“ trägt (inline aus
+    // dem Format). Sonst zeigte der Editor Umbrüche, die die Seite nicht hat.
+    white-space: nowrap;
     cursor: default;
 
     &--editing {
@@ -251,6 +254,15 @@
       outline: 2px solid var(--primary);
       outline-offset: 2px;
     }
+  }
+
+  // Die erste Spalte trägt die Zeilentitel und bricht auf der Seite von sich
+  // aus um, gedeckelt auf 75% der Breite (`table-widget.scss`); hier ebenso,
+  // gemessen an `&__fit-scope`.
+  &__cell--first &__editable {
+    max-width: 75cqw;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
 
   // Bezugsrahmen für den Anfasser am ausgewählten Bild; dessen Position hängt

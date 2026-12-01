@@ -183,6 +183,7 @@ const cellToFormat = (cell: ExcelJS.Cell): CellFormat | null => {
   if (valign === "top" || valign === "middle" || valign === "bottom") {
     format.valign = valign as VerticalAlign;
   }
+  if (cell.alignment?.wrapText) format.wrap = true;
   const fill = cell.fill;
   if (fill && fill.type === "pattern" && fill.pattern === "solid") {
     const background = argbToHex(fill.fgColor?.argb);

@@ -74,6 +74,7 @@ const TOOLBAR_TAB: Record<string, string> = {
   "toolbar-valign-bottom": "Ausrichtung",
   "toolbar-align-left": "Ausrichtung",
   "toolbar-align-center": "Ausrichtung",
+  "toolbar-wrap": "Ausrichtung",
   "toolbar-unmerge": "Zellen",
   "toolbar-insert": "Zellen",
   "toolbar-insert-menu": "Zellen",
@@ -307,6 +308,22 @@ describe("TableEditor", () => {
     expect(toolbar("toolbar-align-center")).toHaveAttribute("aria-pressed", "true");
     fireEvent.mouseDown(cellTd("Zeile 2, Spalte 1"));
     expect(toolbar("toolbar-align-left")).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("switches line wrap on and off for the selection", () => {
+    const onChange = jest.fn();
+    const { rerender } = render(<TableEditor value={sample()} onChange={onChange} />);
+    fireEvent.mouseDown(cellTd("Zeile 2, Spalte 2"));
+    expect(toolbar("toolbar-wrap")).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(toolbar("toolbar-wrap"));
+    const wrapped = onChange.mock.calls[0][0] as TableModel;
+    expect(wrapped.formats["1,1"]).toEqual({ wrap: true });
+
+    rerender(<TableEditor value={wrapped} onChange={onChange} />);
+    expect(cellDiv("Zeile 2, Spalte 2")).toHaveStyle({ whiteSpace: "normal" });
+    expect(toolbar("toolbar-wrap")).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(toolbar("toolbar-wrap"));
+    expect((onChange.mock.calls[1][0] as TableModel).formats["1,1"]).toBeUndefined();
   });
 
   it("renders a cell's vertical alignment on the cell box", () => {
