@@ -283,6 +283,17 @@ describe("setFormat / cellFormat", () => {
     expect(cleared.formats["1,1"]).toBeUndefined();
   });
 
+  // Die Tabelle zentriert Rumpf- und Kopfzellen von sich aus; „links“ ist
+  // darum eine echte Angabe und darf nicht als Vorgabe wegfallen.
+  it("stores every horizontal alignment, including 'left'", () => {
+    const m = model([["", "A"], ["R", "1"]]);
+    for (const align of ["left", "center", "right"] as const) {
+      expect(cellFormat(setFormat(m, [[1, 1]], { align }), 1, 1)).toEqual({ align });
+    }
+    const cleared = setFormat(setFormat(m, [[1, 1]], { align: "left" }), [[1, 1]], { align: undefined });
+    expect(cellFormat(cleared, 1, 1)).toEqual({});
+  });
+
   it("stores every vertical alignment, including 'middle'", () => {
     const m = model([["", "A"], ["R", "1"]]);
     for (const valign of ["top", "middle", "bottom"] as const) {

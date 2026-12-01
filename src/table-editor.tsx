@@ -47,7 +47,7 @@ import {
 import { updateCell, parsePastedText, pasteBlock } from "./grid-operations";
 import { Direction, GridKeyAction, cellArea, fillFromEdge, gridKeyAction, moveCell } from "./grid-keys";
 import { sanitizeRichText } from "./rich-text";
-import { formatToStyle, formatToCellStyle } from "./cell-style";
+import { formatToStyle, formatToCellStyle, withDefaultAlign } from "./cell-style";
 import { TableToolbar } from "./table-toolbar";
 import { TabId } from "./toolbar/props";
 import { importTableFile } from "./table-import";
@@ -1220,7 +1220,7 @@ export const TableEditor = ({
   const toolbar = (
     <TableToolbar
       hasSelection={selection !== null}
-      activeFormat={anchorFormat}
+      activeFormat={selection ? withDefaultAlign(anchorFormat, selection.left) : anchorFormat}
       painterActive={painterActive}
       insert={{ row: fullRowSelected, col: fullColSelected }}
       onToggle={toggleKey}
@@ -1345,7 +1345,7 @@ export const TableEditor = ({
                       html={sanitizeRichText(cell)}
                       ariaLabel={`Zeile ${rowIndex + 1}, Spalte ${colIndex + 1}`}
                       editing={isEditing(rowIndex, colIndex)}
-                      format={formatToStyle(cellFormat(value, rowIndex, colIndex))}
+                      format={formatToStyle(withDefaultAlign(cellFormat(value, rowIndex, colIndex), colIndex))}
                       onInput={(next) => handleInput(rowIndex, colIndex, next)}
                       onPaste={(e) => handlePaste(e, rowIndex, colIndex)}
                       onStopEdit={() => setEditing((cur) => (cur && cur[0] === rowIndex && cur[1] === colIndex ? null : cur))}

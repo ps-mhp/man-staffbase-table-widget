@@ -13,7 +13,7 @@
 
 import ExcelJS from "exceljs";
 import { cellToPlain } from "./cell-text";
-import { CellFormat, Merge, TableModel, cellFormat } from "./table-model";
+import { CellFormat, Merge, TableModel, cellFormat, defaultAlign } from "./table-model";
 
 /**
  * Download of the published table as .xlsx or .csv. The XLSX side mirrors
@@ -165,7 +165,7 @@ export async function toXlsx(grid: ExportGrid): Promise<ArrayBuffer> {
       const font = fontOf(format, head);
       if (Object.keys(font).length > 0) cell.font = font;
       cell.alignment = {
-        horizontal: format.align ?? (c === 0 ? "left" : "center"),
+        horizontal: format.align ?? defaultAlign(c),
         vertical: format.valign ?? "middle",
       };
       const fill = argb(format.background) ?? (head ? HEAD_FILL : undefined);

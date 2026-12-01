@@ -72,6 +72,8 @@ const TOOLBAR_TAB: Record<string, string> = {
   "toolbar-bold": "Schrift",
   "toolbar-bg": "Schrift",
   "toolbar-valign-bottom": "Ausrichtung",
+  "toolbar-align-left": "Ausrichtung",
+  "toolbar-align-center": "Ausrichtung",
   "toolbar-unmerge": "Zellen",
   "toolbar-insert": "Zellen",
   "toolbar-insert-menu": "Zellen",
@@ -281,6 +283,30 @@ describe("TableEditor", () => {
     fireEvent.click(toolbar("toolbar-valign-bottom"));
     const arg = onChange.mock.calls[0][0] as TableModel;
     expect(arg.formats["1,1"]).toEqual({ valign: "bottom" });
+  });
+
+  it("stores 'Linksbündig' for a body cell, which the table centres by default", () => {
+    const onChange = jest.fn();
+    render(<TableEditor value={sample()} onChange={onChange} />);
+    fireEvent.mouseDown(cellTd("Zeile 2, Spalte 2"));
+    fireEvent.click(toolbar("toolbar-align-left"));
+    const arg = onChange.mock.calls[0][0] as TableModel;
+    expect(arg.formats["1,1"]).toEqual({ align: "left" });
+  });
+
+  it("shows the table's default alignment: first column left, all others centred", () => {
+    render(<TableEditor value={sample()} onChange={jest.fn()} />);
+    expect(cellDiv("Zeile 2, Spalte 1")).toHaveStyle({ textAlign: "left" });
+    expect(cellDiv("Zeile 1, Spalte 2")).toHaveStyle({ textAlign: "center" });
+    expect(cellDiv("Zeile 2, Spalte 2")).toHaveStyle({ textAlign: "center" });
+  });
+
+  it("marks the effective alignment in the toolbar", () => {
+    render(<TableEditor value={sample()} onChange={jest.fn()} />);
+    fireEvent.mouseDown(cellTd("Zeile 2, Spalte 2"));
+    expect(toolbar("toolbar-align-center")).toHaveAttribute("aria-pressed", "true");
+    fireEvent.mouseDown(cellTd("Zeile 2, Spalte 1"));
+    expect(toolbar("toolbar-align-left")).toHaveAttribute("aria-pressed", "true");
   });
 
   it("renders a cell's vertical alignment on the cell box", () => {

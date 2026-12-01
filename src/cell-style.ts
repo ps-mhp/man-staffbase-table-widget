@@ -14,7 +14,7 @@
 import * as React from "react";
 import { iconFontStyle } from "@shared/icons/icon-css";
 
-import { CellFormat } from "./table-model";
+import { CellFormat, defaultAlign } from "./table-model";
 
 /**
  * Translates a {@link CellFormat} into inline CSS. Only properties the author
@@ -51,3 +51,11 @@ export function formatToStyle(format: CellFormat): React.CSSProperties {
 export function formatToCellStyle(format: CellFormat): React.CSSProperties {
   return format.valign ? { verticalAlign: format.valign } : {};
 }
+
+/**
+ * Das Format einer Zelle mit der Ausrichtung, in der die Tabelle sie zeigt:
+ * ohne eigene Angabe die Vorgabe der Spalte ({@link defaultAlign}). Der Editor
+ * zeigt damit, was die Seite zeigt, und die Werkzeugleiste markiert sie.
+ */
+export const withDefaultAlign = (format: CellFormat, col: number): CellFormat =>
+  format.align ? format : { ...format, align: defaultAlign(col) };

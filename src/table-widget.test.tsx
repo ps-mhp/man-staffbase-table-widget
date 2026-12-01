@@ -157,6 +157,20 @@ describe("TableWidget", () => {
     });
   });
 
+  it("keeps a left alignment the editor stored for a body cell", () => {
+    const tabledata = JSON.stringify({
+      data: [
+        ["", "A"],
+        ["R", "1"],
+      ],
+      formats: { "1,1": { align: "left" } },
+    });
+
+    render(<TableWidget contentLanguage="de_DE" tabledata={tabledata} />);
+
+    expect(screen.getByText("1").closest("td")).toHaveStyle({ textAlign: "left" });
+  });
+
   it("applies vertical alignment to the cell box", () => {
     const tabledata = JSON.stringify({
       data: [

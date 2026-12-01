@@ -35,6 +35,14 @@ export type TextAlign = "left" | "center" | "right";
  */
 export type VerticalAlign = "top" | "middle" | "bottom";
 
+/**
+ * Wo der Text einer Zelle ohne eigene Ausrichtung steht – wie die
+ * veröffentlichte Tabelle (`table-widget.scss`): die erste Spalte trägt die
+ * Zeilentitel und steht links, alle anderen Zellen stehen mittig. Editor,
+ * Werkzeugleiste und Excel-Export richten sich danach.
+ */
+export const defaultAlign = (col: number): TextAlign => (col === 0 ? "left" : "center");
+
 /** Per-cell text formatting. All properties optional / additive. */
 export interface CellFormat {
   bold?: boolean;
@@ -447,7 +455,10 @@ const cleanFormat = (fmt: CellFormat): CellFormat | null => {
   if (fmt.italic) next.italic = true;
   if (fmt.underline) next.underline = true;
   if (fmt.strikethrough) next.strikethrough = true;
-  if (fmt.align && fmt.align !== "left") next.align = fmt.align;
+  // Jede Angabe bleibt stehen, „left“ eingeschlossen: die Tabelle zentriert
+  // Kopf- und Rumpfzellen von sich aus (siehe {@link defaultAlign}), ein
+  // weggelassenes „left“ stand dort deshalb mittig.
+  if (fmt.align) next.align = fmt.align;
   // Every value is stored, "middle" included: the surrounding page may style
   // table cells as top-aligned, so centering has to be emitted explicitly
   // rather than relying on the browser default.
