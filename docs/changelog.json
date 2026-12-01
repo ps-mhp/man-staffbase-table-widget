@@ -1,6 +1,24 @@
 {
   "versions": [
     {
+      "version": "1.8.0-rc.12",
+      "date": "2026-12-01",
+      "entries": [
+        {
+          "type": "feat",
+          "text": "Aufzählungen in Zellen nach MAN-CI (rote Quadrate)"
+        },
+        {
+          "type": "feat",
+          "text": "Zeilenumbruch je Zelle (wie in Excel)"
+        },
+        {
+          "type": "fix",
+          "text": "Ausrichtung „Linksbündig“ bleibt stehen, Editor zeigt die Vorgabe"
+        }
+      ]
+    },
+    {
       "version": "1.8.0-rc.10",
       "date": "2026-11-23",
       "entries": [
@@ -163,88 +181,6 @@
         {
           "type": "feat",
           "text": "Seitenstyles nach Craft (MAN Design System)"
-        }
-      ]
-    },
-    {
-      "version": "vor-rueckbau-man-ci-editor",
-      "date": "2026-09-07",
-      "entries": [
-        {
-          "type": "feat",
-          "text": "Ribbon uebernimmt gedrueckten Zustand und schuetzt Fokus beim Tab-Wechsel"
-        },
-        {
-          "type": "feat",
-          "text": "Symbole aus dem MAN-Katalog, wo er traegt"
-        },
-        {
-          "type": "feat",
-          "text": "Kontextmenue-Stylesheet des Rasters auf MAN-Token umstellen"
-        },
-        {
-          "type": "feat",
-          "text": "Hilfe-Schublade auf die MAN-Primitiven"
-        },
-        {
-          "type": "feat",
-          "text": "Auswahllisten, Felder und Schalter auf die MAN-Primitiven"
-        },
-        {
-          "type": "feat",
-          "text": "Menues und Farbwaehler auf die MAN-Primitiven"
-        },
-        {
-          "type": "feat",
-          "text": "Ribbon-Knoepfe auf die MAN-Primitiven"
-        },
-        {
-          "type": "feat",
-          "text": "Reiterleiste des Ribbons auf das Tabs-Primitiv"
-        },
-        {
-          "type": "feat",
-          "text": "Schriftrollen statt sechs Pixelgroessen"
-        },
-        {
-          "type": "feat",
-          "text": "Fokusring, Rundungen und die letzten rohen Farben"
-        },
-        {
-          "type": "feat",
-          "text": "Redaktionsoberflaeche bezieht MAN-Editor-Token"
-        },
-        {
-          "type": "fix",
-          "text": "Pruefbefunde der Abschlusspruefung behoben"
-        },
-        {
-          "type": "fix",
-          "text": "letzte Inline-Farben der Werkzeugleiste aufgeloest"
-        },
-        {
-          "type": "fix",
-          "text": "svg-icons erben groesse per 1em, sichere katalog-glyphen ab"
-        },
-        {
-          "type": "fix",
-          "text": "min-height fuer Kontextmenue-Eintraege ergaenzen"
-        },
-        {
-          "type": "fix",
-          "text": "benenne Hervorhebungston klar, sichere Escape-Huelle ab"
-        },
-        {
-          "type": "fix",
-          "text": "Hilfetext des Bild-Schalters fuer Screenreader verdrahten"
-        },
-        {
-          "type": "fix",
-          "text": "Spezifitaet der Ribbon-Aktiv-Regel gegen man-ed-button--ghost absichern"
-        },
-        {
-          "type": "fix",
-          "text": "Ladereihenfolge-Kollision zwischen .tw-rb__btn und man-ed-button beheben"
         }
       ]
     }
