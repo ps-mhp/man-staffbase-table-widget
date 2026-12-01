@@ -39,6 +39,8 @@ const props = (overrides: Partial<TableToolbarProps> = {}): TableToolbarProps =>
   onFontSizeStep: jest.fn(),
   onSuperscript: jest.fn(),
   onSubscript: jest.fn(),
+  onList: jest.fn(),
+  inList: false,
   tab: "font",
   onTabChange: jest.fn(),
   elementsToolbar: (

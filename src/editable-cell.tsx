@@ -15,6 +15,7 @@ import * as React from "react";
 import { ReactElement, useEffect, useRef, useState } from "react";
 
 import { MEDIA_DRAG_TYPE, hasDragType } from "@man/config-ui/drop/drag-payload";
+import { isListShortcut } from "@man/config-ui/rich-text/list-shortcut";
 import { ICON_DRAG_TYPE } from "@shared/icons/icon-drag";
 
 import { clampImageWidth } from "./cell-image";
@@ -39,6 +40,20 @@ export interface EditableCellProps {
    * Nachbarzelle wandern, wie in Excel. Ohne Angabe bleibt Enter beim Text.
    */
   onCommit?: (dir: "up" | "down" | "left" | "right") => void;
+}
+
+/** Ein Bearbeitungsbefehl des Browsers; jsdom kennt `execCommand` nicht. */
+const runCommand = (command: string): void => {
+  if (typeof document.execCommand === "function") document.execCommand(command);
+};
+
+/** Steht der Cursor in `el` in einem Aufzählungspunkt? */
+function caretInListItem(el: HTMLElement): boolean {
+  const selection = selectionOf(el);
+  const node = selection !== null && selection.rangeCount > 0 ? selection.getRangeAt(0).startContainer : null;
+  const start = node === null ? null : node.nodeType === 1 ? (node as Element) : node.parentElement;
+  const item = start?.closest("li") ?? null;
+  return item !== null && el.contains(item);
 }
 
 /** Puts the caret at the end of `el`, asked of the cell's own root (shadow DOM). */
@@ -162,9 +177,19 @@ export function EditableCell({
       return;
     }
     if (event.key === "Enter" && event.altKey) {
-      // Alt+Enter: Zeilenumbruch in der Zelle, wie in Excel.
+      // Alt+Enter: Zeilenumbruch in der Zelle, wie in Excel – in einer
+      // Aufzählung der nächste Punkt (in einem leeren endet die Liste).
       event.preventDefault();
-      if (typeof document.execCommand === "function") document.execCommand("insertLineBreak");
+      runCommand(ref.current !== null && caretInListItem(ref.current) ? "insertParagraph" : "insertLineBreak");
+      readBack();
+      return;
+    }
+    if (event.key === " " && ref.current !== null && isListShortcut(ref.current)) {
+      // „- “ oder „* “ am Zeilenanfang beginnt eine Aufzählung, wie in Word.
+      // Den Strich löscht `delete` wie die Rücktaste, damit die Zeile stehen bleibt.
+      event.preventDefault();
+      runCommand("delete");
+      runCommand("insertUnorderedList");
       readBack();
       return;
     }

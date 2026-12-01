@@ -47,6 +47,7 @@ import {
 import { updateCell, parsePastedText, pasteBlock } from "./grid-operations";
 import { Direction, GridKeyAction, cellArea, fillFromEdge, gridKeyAction, moveCell } from "./grid-keys";
 import { sanitizeRichText } from "./rich-text";
+import { cellHasList, toggleCellList } from "./cell-list";
 import { formatToStyle, formatToCellStyle, withDefaultAlign } from "./cell-style";
 import { TableToolbar } from "./table-toolbar";
 import { TabId } from "./toolbar/props";
@@ -691,6 +692,29 @@ export const TableEditor = ({
     }
   };
 
+  /**
+   * Aufzählung: in der bearbeiteten Zelle schaltet der Browser die Liste am
+   * Cursor; sonst richten sich alle markierten Zellen nach der ersten – trägt
+   * sie eine Aufzählung, werden überall wieder Zeilen daraus, sonst Punkte.
+   */
+  const toggleList = (): void => {
+    const el = editingTextOf();
+    if (el !== null && editing !== null) {
+      if (typeof document.execCommand === "function") document.execCommand("insertUnorderedList");
+      handleInput(editing[0], editing[1], sanitizeRichText(el.innerHTML));
+      return;
+    }
+    const targets = cellsInRanges(ranges).filter(([row, col]) => !isCovered(value, row, col));
+    if (selection === null || targets.length === 0) return;
+    const removing = cellHasList(data[selection.top]?.[selection.left]);
+    const next = data.map((row) => [...row]);
+    for (const [row, col] of targets) {
+      const cell = next[row][col];
+      if (cellHasList(cell) === removing) next[row][col] = toggleCellList(cell);
+    }
+    onChange({ ...value, data: next });
+  };
+
   // --- Insert / delete / merge (context menu + toolbar) ---
 
   const withSelection = (fn: (sel: CellRange) => void) => (): void => {
@@ -1235,6 +1259,8 @@ export const TableEditor = ({
       onFontSizeStep={stepFontSize}
       onSuperscript={() => applyVertAlign("superscript")}
       onSubscript={() => applyVertAlign("subscript")}
+      onList={toggleList}
+      inList={selection !== null && cellHasList(data[selection.top]?.[selection.left])}
       tab={tab}
       onTabChange={changeTab}
       elementsToolbar={elementsToolbar}

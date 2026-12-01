@@ -13,7 +13,7 @@
 
 import * as React from "react";
 import { ReactElement } from "react";
-import { AArrowDown, AArrowUp, Bold, Italic, PaintBucket, Strikethrough, Subscript, Superscript, Underline } from "lucide-react";
+import { AArrowDown, AArrowUp, Bold, Italic, List, PaintBucket, Strikethrough, Subscript, Superscript, Underline } from "lucide-react";
 import { ToolButton } from "@man/config-ui/toolbar/tool-button";
 import { ToolMenu, ToolMenuItem } from "@man/config-ui/toolbar/tool-menu";
 import { ToolSeparator, Toolbar } from "@man/config-ui/toolbar/toolbar";
@@ -36,6 +36,8 @@ export type FontTabProps = Pick<
   | "onFontSizeStep"
   | "onSuperscript"
   | "onSubscript"
+  | "onList"
+  | "inList"
 >;
 
 /**
@@ -54,6 +56,8 @@ export function FontTab({
   onFontSizeStep,
   onSuperscript,
   onSubscript,
+  onList,
+  inList,
 }: FontTabProps): ReactElement {
   const disabled = !hasSelection;
 
@@ -66,6 +70,8 @@ export function FontTab({
       {/* Befehle, keine Umschalter: sie wirken auf den markierten Text in der Zelle. */}
       <ToolButton data-testid="toolbar-superscript" label="Hochstellen" icon={Superscript} disabled={disabled} onClick={onSuperscript} />
       <ToolButton data-testid="toolbar-subscript" label="Tiefstellen" icon={Subscript} disabled={disabled} onClick={onSubscript} />
+      {/* MAN-CI: die Punkte stehen auf der Seite als rote Quadrate. */}
+      <ToolButton data-testid="toolbar-list" label="Aufzählung" icon={List} disabled={disabled} pressed={inList} onClick={onList} />
       <ToolSeparator />
       <ColorTool
         testId="toolbar-color"

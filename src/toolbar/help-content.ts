@@ -93,6 +93,10 @@ export const HELP_TOPICS: HelpTopic[] = [
         text: "Setzt den markierten Text hoch- oder tiefgestellt, etwa für Exponenten oder chemische Formeln.",
       },
       {
+        title: "Aufzählung",
+        text: "Macht die Zeilen der markierten Zellen zu Aufzählungspunkten – auf der Seite nach MAN-CI als rote Quadrate; ein zweiter Klick macht wieder Zeilen daraus. Beim Bearbeiten wirkt der Knopf auf die Zeile am Cursor, „- “ oder „* “ am Zeilenanfang beginnt ebenfalls eine Aufzählung, Alt+Enter den nächsten Punkt (in einem leeren Punkt endet die Aufzählung).",
+      },
+      {
         title: "Schrift- und Hintergrundfarbe",
         text: "Der Knopf öffnet die Farbliste: die MAN-CI-Farben, „Standard“ (entfernt die Farbe) und „Eigene Farbe …“ über den Farbwähler; der Balken zeigt die gesetzte Farbe. Schriftfarbe und Schriftgröße wirken beim Bearbeiten einer Zelle nur auf den markierten Text, sonst auf alle markierten Zellen.",
       },

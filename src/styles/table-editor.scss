@@ -14,6 +14,7 @@
 // zustand) bleibt inline und gewinnt damit gegen diese Regeln.
 
 @use "tokens" as *;
+@use "cell-bullets" as *;
 
 .table-editor {
   // Spaltenlayout, damit die Leiste oben ihren festen Platz behält und nur das
@@ -237,6 +238,8 @@
     &--editing {
       cursor: text;
     }
+
+    @include cell-bullets;
 
     // Elemente aus dem Explorer: ein Klick öffnet sie zum Bearbeiten; das
     // angeklickte trägt einen Ring wie die aktuelle Zelle.

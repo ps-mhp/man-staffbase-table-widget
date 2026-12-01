@@ -70,6 +70,7 @@ const openMenuOnCell = (label: string): HTMLElement => {
 const TOOLBAR_TAB: Record<string, string> = {
   "toolbar-fontsize": "Schrift",
   "toolbar-bold": "Schrift",
+  "toolbar-list": "Schrift",
   "toolbar-bg": "Schrift",
   "toolbar-valign-bottom": "Ausrichtung",
   "toolbar-align-left": "Ausrichtung",
@@ -324,6 +325,33 @@ describe("TableEditor", () => {
     expect(toolbar("toolbar-wrap")).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(toolbar("toolbar-wrap"));
     expect((onChange.mock.calls[1][0] as TableModel).formats["1,1"]).toBeUndefined();
+  });
+
+  it("turns the lines of the selected cells into a bullet list and back", () => {
+    const onChange = jest.fn();
+    const lines = model([["", "Q1"], ["Umsatz", "leise<br>sparsam"]]);
+    const { rerender } = render(<TableEditor value={lines} onChange={onChange} />);
+    fireEvent.mouseDown(cellTd("Zeile 2, Spalte 2"));
+    expect(toolbar("toolbar-list")).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(toolbar("toolbar-list"));
+    const listed = onChange.mock.calls[0][0] as TableModel;
+    expect(listed.data[1][1]).toBe("<ul><li>leise</li><li>sparsam</li></ul>");
+
+    rerender(<TableEditor value={listed} onChange={onChange} />);
+    expect(toolbar("toolbar-list")).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(toolbar("toolbar-list"));
+    expect((onChange.mock.calls[1][0] as TableModel).data[1][1]).toBe("leise<br>sparsam");
+  });
+
+  it("switches the list at the caret while a cell is being edited", () => {
+    const execCommand = jest.fn();
+    Object.defineProperty(document, "execCommand", { configurable: true, value: execCommand });
+    render(<TableEditor value={sample()} onChange={jest.fn()} />);
+    fireEvent.mouseDown(cellTd("Zeile 2, Spalte 2"));
+    fireEvent.doubleClick(cellTd("Zeile 2, Spalte 2"));
+    expect(cellDiv("Zeile 2, Spalte 2")).toHaveFocus();
+    fireEvent.click(toolbar("toolbar-list"));
+    expect(execCommand).toHaveBeenCalledWith("insertUnorderedList");
   });
 
   it("renders a cell's vertical alignment on the cell box", () => {

@@ -13,7 +13,7 @@
 
 /**
  * Text of a stored cell without markup. Cells are sanitized on save: escaped text
- * plus `<sup>`, `<sub>`, `<img>` and catalog elements only. Shared by the PPT
+ * plus `<sup>`, `<sub>`, `<img>`, catalog elements and bullet lists only. Shared by the PPT
  * content export and the table download; runs without DOM.
  */
 
@@ -78,6 +78,9 @@ export function cellText(cell: string, image: (src: string, alt: string) => stri
         if (src) out += ` ${image(src, attribute(part, "alt") ?? "")} `;
       } else if (tag === "span" && !closing) out += elementText(part);
       else if (tag === "br") out += " ";
+      // Ein Aufzählungspunkt steht im Text als „•“; die Zeile endet mit ihm.
+      else if (tag === "li" && !closing) out += " • ";
+      else if (tag === "ul") out += " ";
       continue;
     }
     const text = decodeEntities(part);

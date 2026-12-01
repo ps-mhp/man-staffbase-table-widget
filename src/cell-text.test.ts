@@ -28,6 +28,10 @@ describe("cellToPlain", () => {
     expect(cellToPlain(`(${diesel}/${blank}) = eingeschränkt`)).toBe("(Diesel/■) = eingeschränkt");
   });
 
+  it("schreibt Aufzählungspunkte mit „•“", () => {
+    expect(cellToPlain("Vorteile<ul><li>leise</li><li>sparsam</li></ul>")).toBe("Vorteile • leise • sparsam");
+  });
+
   it("lässt unbekannte Elemente weg", () => {
     expect(cellToPlain('a<span data-man-el="nope" aria-label="X"></span>b')).toBe("ab");
   });

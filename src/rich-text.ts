@@ -19,8 +19,10 @@
  * the text like a character (`<span data-man-el>` with a catalog ID and a
  * meaning, see `@man/config-ui/elements/catalog`), and a part of the text
  * can carry its own font colour and size (`<span style="color:#rrggbb;
- * font-size:Npx">`). Only `<sup>`, `<sub>`, safe `<img>`, icons of the library (`@shared/icons`)
- * and such styled spans survive; everything else is treated as plain text. This module is the single trusted
+ * font-size:Npx">`). Lines of a cell can also form a bullet list
+ * (`<ul><li>…</li></ul>`, drawn as red squares by the MAN CI). Only `<sup>`,
+ * `<sub>`, safe `<img>`, icons of the library (`@shared/icons`), such styled
+ * spans and bare lists survive; everything else is treated as plain text. This module is the single trusted
  * place that turns arbitrary strings (author input, contenteditable
  * `innerHTML`, spreadsheet imports) into safe markup, so the widget can render
  * cells via `innerHTML` without any XSS risk.
@@ -62,6 +64,11 @@ const MIN_IMAGE_WIDTH = 8;
  * their content (except when nothing has been emitted yet).
  */
 const BLOCK_TAGS = new Set(["DIV", "P"]);
+/** Listen jeder Art werden Aufzählungen (`<ul>`); Unterlisten eigene Punkte. */
+const LIST_TAGS = new Set(["UL", "OL"]);
+
+/** Umbrüche am Rand eines Punkts tragen nichts. */
+const trimBreaks = (html: string): string => html.replace(/^(?:<br>)+|(?:<br>)+$/g, "");
 
 const escapeText = (text: string): string =>
   text
@@ -118,6 +125,43 @@ const serializeImage = (el: HTMLElement): string => {
   return `<img src="${escapeAttr(src)}" alt="${alt}" style="${style}">`;
 };
 
+/**
+ * Die Punkte einer Liste, jeder als bereinigtes Inline-Markup. Eine
+ * Unterliste wird zu eigenen Punkten hinter dem Text ihres Punkts; Text, der
+ * ohne `<li>` in der Liste steht, ist ein eigener Punkt. Leere Punkte fallen weg.
+ */
+function listItems(list: Element): string[] {
+  const items: string[] = [];
+  let run = list.ownerDocument.createElement("div");
+  const flush = (): void => {
+    const item = trimBreaks(serializeChildren(run));
+    if (item !== "") items.push(item);
+    run = list.ownerDocument.createElement("div");
+  };
+  Array.from(list.childNodes).forEach((child) => {
+    const el = child.nodeType === 1 ? (child as Element) : null;
+    if (el !== null && LIST_TAGS.has(el.tagName)) {
+      flush();
+      items.push(...listItems(el));
+    } else if (el !== null && el.tagName === "LI") {
+      flush();
+      items.push(...listItems(el));
+    } else {
+      run.append(child.cloneNode(true));
+    }
+  });
+  flush();
+  return items;
+}
+
+/** Eine Liste (oder ein einzelner Punkt) als bare `<ul>`; leer ohne Punkte. */
+function serializeList(el: Element): string {
+  const host = el.ownerDocument.createElement("ul");
+  host.append(el.cloneNode(true));
+  const items = listItems(el.tagName === "LI" ? host : el);
+  return items.length === 0 ? "" : `<ul>${items.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+}
+
 const serializeChildren = (node: Node): string => {
   let out = "";
   node.childNodes.forEach((child) => {
@@ -146,10 +190,15 @@ const serializeChildren = (node: Node): string => {
         // Re-emitted bare: no class or other attribute survives.
         const tag = el.tagName.toLowerCase();
         out += `<${tag}>${serializeChildren(el)}</${tag}>`;
+      } else if (LIST_TAGS.has(el.tagName) || el.tagName === "LI") {
+        // A list starts its own line anyway; a break right before it is dropped.
+        const list = serializeList(el);
+        if (list !== "") out = out.replace(/<br>$/, "") + list;
       } else if (BLOCK_TAGS.has(el.tagName)) {
         // A block element starts a new line: emit a break before its content
-        // unless it's the very first thing (leading blank line is dropped).
-        if (out !== "" && !out.endsWith("<br>")) out += "<br>";
+        // unless it's the very first thing (leading blank line is dropped) or
+        // follows a list, which ends its line itself.
+        if (out !== "" && !out.endsWith("<br>") && !out.endsWith("</ul>")) out += "<br>";
         out += serializeChildren(el);
       } else {
         // Disallowed tag: drop the tag itself but keep its (sanitized) text.

@@ -136,3 +136,26 @@ describe("table stylesheet without the lowercase mark", () => {
     expect(css).not.toMatch(/text-lowercase|text-transform:\s*lowercase/);
   });
 });
+
+// MAN-CI: Aufzählungen in Zellen sind rote 6px-Quadrate (wie im USP-Widget).
+// Die Wirtsseite gibt jedem `ul`/`li` eigene Ränder, Punkte und Zeilenhöhe,
+// deshalb stehen die Regeln mit `!important` auf vervielfachter Klasse.
+describe("table stylesheet: bullet lists in cells", () => {
+  const cell = ".table-widget__cell".repeat(5);
+
+  it("draws no browser marker and resets the host's list spacing", () => {
+    const list = declarationsFor(`${cell} ul`);
+    expect(list).toMatch(/list-style:\s*none\s*!important/);
+    expect(list).toMatch(/padding:\s*0\s*!important/);
+    expect(list).toMatch(/margin:\s*0\s*!important/);
+    expect(declarationsFor(`${cell} li::marker`)).toMatch(/content:\s*""\s*!important/);
+  });
+
+  it("draws each bullet as a red 6px square", () => {
+    const bullet = declarationsFor(`${cell} li::before`);
+    expect(bullet).toMatch(/width:\s*6px\s*!important/);
+    expect(bullet).toMatch(/height:\s*6px\s*!important/);
+    expect(bullet).toMatch(/background:\s*var\(--table-bullet-color\)\s*!important/);
+    expect(css).toMatch(/--table-bullet-color:\s*var\(--man-red, #e40045\)/i);
+  });
+});

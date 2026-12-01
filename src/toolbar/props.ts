@@ -43,6 +43,13 @@ export interface TableToolbarProps {
   onFontSize: (size: number | null) => void;
   onFontSizeStep: (delta: number) => void;
   onSuperscript: () => void;
+  /**
+   * Aufzählung: in der bearbeiteten Zelle am Cursor, sonst werden die Zeilen
+   * der markierten Zellen Punkte (oder wieder Zeilen).
+   */
+  onList: () => void;
+  /** Ob die Zelle, an der die Markierung beginnt, eine Aufzählung trägt. */
+  inList: boolean;
   onSubscript: () => void;
   /** Der gewählte Reiter; der Editor hält ihn, weil ein Klick auf ein Element zu „Elemente“ wechselt. */
   tab: TabId;

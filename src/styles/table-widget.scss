@@ -28,6 +28,7 @@
 
 @use "@shared/stylings/man-tokens" as *;
 @use "@shared/stylings/man-craft" as *;
+@use "cell-bullets" as *;
 
 // Seitenpolster der Craft-Zelle (Kopf und Rumpf). In Craft ein Literal
 // (`table.scss`), kein Abstands-Token: space-4 ist 16px, space-5 24px.
@@ -107,6 +108,14 @@ $head-ink: #161616;
     // die Tabelle schöbe sich früher aus dem Bild.
     @media (max-width: 767px) {
       padding-inline: man("space-4");
+    }
+  }
+
+  // Aufzählungen in Zellen (MAN-CI, rote Quadrate). Gegen die Wirtsseite mit
+  // `!important` auf vervielfachter Klasse (`man-outshine-host`).
+  &__cell {
+    @include man-outshine-host {
+      @include cell-bullets($important: true);
     }
   }
 

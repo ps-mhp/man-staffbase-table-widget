@@ -215,3 +215,30 @@ describe("sanitizeRichText – Farbe und Größe von Textteilen", () => {
     expect(sanitizeRichText(`<span style="color:#e40045">(${blank})</span>`)).toBe(`<span style="color:#e40045">(${blank})</span>`);
   });
 });
+
+// Aufzählungen in Zellen (MAN-CI: rote Quadrate, siehe `table-widget.scss`).
+describe("sanitizeRichText – Aufzählungen", () => {
+  it.each([
+    ["<ul><li>A</li><li>B</li></ul>", "<ul><li>A</li><li>B</li></ul>"],
+    ["Text<ul><li>A</li></ul>Nach", "Text<ul><li>A</li></ul>Nach"],
+    // Ein Umbruch vor der Liste trägt nichts: sie beginnt ohnehin eine Zeile.
+    ["Text<br><ul><li>A</li></ul>", "Text<ul><li>A</li></ul>"],
+    // So schreibt Chrome eine Zeile nach der Liste.
+    ["Text<ul><li>A</li></ul><div>Nach</div>", "Text<ul><li>A</li></ul>Nach"],
+    // Nummerierte Listen werden Aufzählungen, Unterlisten eigene Punkte.
+    ["<ol><li>A</li></ol>", "<ul><li>A</li></ul>"],
+    ["<ul><li>A<ul><li>A1</li></ul></li><li>B</li></ul>", "<ul><li>A</li><li>A1</li><li>B</li></ul>"],
+    // Absätze im Punkt werden Umbrüche, Auszeichnung wie sonst auch.
+    ["<ul><li><div>A</div><div>B</div></li></ul>", "<ul><li>A<br>B</li></ul>"],
+    ["<ul><li>m<sup>2</sup> <b>fett</b></li></ul>", "<ul><li>m<sup>2</sup> fett</li></ul>"],
+    // Leere Punkte und leere Listen fallen weg.
+    ["<ul><li><br></li><li>A</li></ul>", "<ul><li>A</li></ul>"],
+    ["<ul><li><br></li></ul>", ""],
+    // Kein Attribut überlebt.
+    ['<ul class="x" style="color:red"><li onclick="x()">A</li></ul>', "<ul><li>A</li></ul>"],
+    // Ein Punkt ohne Liste ist eine Liste mit einem Punkt.
+    ["<li>A</li>", "<ul><li>A</li></ul>"],
+  ])("%p → %p", (input, expected) => {
+    expect(sanitizeRichText(input)).toBe(expected);
+  });
+});
